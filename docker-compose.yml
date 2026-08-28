@@ -10,7 +10,7 @@ services:
       ho.ctf.cyrhades.webssh: "1"
     environment:
       SSH_HOSTNAME: "ssh-630.cyrhades.fr"
-      SSH_PORT: ${PORT_SSH}
+      SSH_PORT: 22
       SSH_USERNAME: "cyrhades"
       SSH_PASSWORD: "secret"
     restart: unless-stopped
