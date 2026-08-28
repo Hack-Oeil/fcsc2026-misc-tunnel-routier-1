@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head lang="es">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #630</h3>
+                            <h2 class="section-title">Túnel de Carretera 1/2</h2>
+                            <p>
+El túnel de Grenelle, de 5 km de longitud, se inaugurará hoy, y los responsables locales se han desplazado para presenciar su primera puesta en servicio. El sistema de mando y control de este túnel está a cargo de un autómata programable industrial (PLC) que se comunica con el SCADA a través de un protocolo industrial en el puerto TCP/4502. Este sistema regula los valores de proceso para ofrecer un paso seguro a los usuarios del túnel. Los valores de proceso regulados por este autómata son los siguientes:
+<br /><br />
+- Nivel de CO₂ (PPM)
+- Luminancia (cd/m²)
+- Temperatura (°C)
+<br /><br />
+Para que el túnel pueda ponerse en servicio, debe cumplir las normas de seguridad vigentes: un nivel de CO₂ inferior o igual a 800 PPM, una luminancia superior o igual a 300 cd/m² y una temperatura inferior o igual a 25°C, tanto en la sección NORTE como en la SUR del túnel.
+<br /><br />
+Aunque todo parecía normal el día anterior durante las verificaciones, la mañana de la inauguración el equipo de operaciones del túnel descubre con asombro que los ventiladores y los focos están apagados y que la subestación eléctrica de Grenelle que alimenta el túnel está fuera de servicio. Se apresuraron a encender el generador de emergencia y a reiniciar el proceso de regulación del túnel a través de la interfaz SCADA. Sin embargo, al conectarse a la interfaz con la cuenta que tiene privilegios para enviar consignas, se dieron cuenta de que la cuenta había sido eliminada durante la noche y que ahora solo tienen acceso a una cuenta de solo lectura.
+<br /><br />
+Sin soluciones, el equipo de operaciones recurre a tus habilidades para volver a poner en servicio el túnel antes de la llegada de los VIP. Tras tu llegada tardía, solo te queda un minuto para solucionar la situación. No hay un minuto que perder…
+<br /><br />
+Estos servidores son accesibles en estas direcciones:
+<br /><br />
+- autómata (PLC): <code>nc tunnel-routier.fcsc.fr 4502</code>
+- interfaz web SCADA del túnel: http://localhost:8000/.
+<br /><br />
+<img src="assets/images/tunnel.png">
+<br /><br />
+<strong>Importante.</strong> Cada nueva conexión TCP al autómata implica su reinicio, por lo que se genera un nuevo token en cada nueva conexión. Para completar las dos etapas de este reto en el tiempo asignado, no debes cortar tu conexión TCP y debes realizar todas tus solicitudes en <em>la misma</em> conexión TCP.
+<br /><br />
+En esta primera parte de la prueba, debes encontrar un token oculto en los datos de identificación del PLC para acceder a la segunda parte de la prueba.
+<br /><br />
+<strong>Nota</strong>: La descripción del sistema está disponible en <code>README.md</code>
+                            </p>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                Enlace oficial:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/">https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/</a>
+                                <br />
+                                Autor: Ludo
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Aprendizaje</h3>
+                            <h2 class="section-title">Documentaciones y Videos</h2>
+                            <p class="section-subtitle">
+                                Sin documentación por el momento
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Ayuda</h3>
+                            <h2 class="section-title">Consejos y pistas</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Hilo en Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="Subir al principio de la página" title="Volver arriba"></a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head lang="ko">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #630</h3>
+                            <h2 class="section-title">도로 터널 1/2</h2>
+                            <p>
+총 길이 5km의 그르넬(Grenelle) 터널이 오늘 개통될 예정이며, 첫 시운전에 참석하기 위해 지역 관계자들이 현장을 방문했습니다. 이 터널의 제어 및 감시 시스템은 TCP/4502 포트의 산업용 프로토콜을 통해 SCADA와 통신하는 프로그래머블 로직 컨트롤러(PLC)에 의해 작동합니다. 이 시스템은 사용자가 안전하게 터널을 통과할 수 있도록 프로세스 값을 조절합니다. 이 PLC가 제어하는 프로세스 값은 다음과 같습니다:
+<br /><br />
+- CO₂ 농도 (PPM)
+- 휘도 (cd/m²)
+- 온도 (°C)
+<br /><br />
+터널이 정상적으로 개통되기 위해서는 현행 안전 기준을 준수해야 합니다. 즉, 터널의 북측(NORD) 및 남측(SUD) 구간 모두에서 CO₂ 농도 800 PPM 이하, 휘도 300 cd/m² 이상, 온도 25°C 이하여야 합니다.
+<br /><br />
+전날 점검 당시에는 모든 것이 정상으로 보였으나, 개통식 당일 아침 터널 운영팀은 환풍기와 조명이 꺼져 있고 터널에 전력을 공급하는 그르넬 변전소가 고장 난 것을 발견하고 경악했습니다. 이에 긴급히 비상 발전기를 가동하고 SCADA 인터페이스를 통해 터널 제어 프로세스를 재시작했습니다. 그러나 설정값을 전송할 수 있는 관리자 권한 계정으로 인터페이스에 로그인하려 했을 때, 해당 계정이 밤사이에 삭제되어 현재 읽기 전용 계정에만 접근할 수 있다는 사실을 알게 되었습니다.
+<br /><br />
+해결책을 찾지 못한 운영팀은 VIP가 도착하기 전에 터널을 정상화하기 위해 귀하의 기술에 도움을 요청했습니다. 늦게 도착한 당신에게 남은 시간은 단 1분뿐입니다. 1초도 낭비할 시간이 없습니다…
+<br /><br />
+이 서버들은 다음 주소로 접속할 수 있습니다:
+<br /><br />
+- PLC: <code>nc tunnel-routier.fcsc.fr 4502</code>
+- 터널 SCADA 웹 인터페이스: http://localhost:8000/.
+<br /><br />
+<img src="assets/images/tunnel.png">
+<br /><br />
+<strong>중요.</strong> PLC에 새로 TCP 연결할 때마다 PLC가 초기화되며 새로운 토큰이 생성됩니다. 제한 시간 내에 이 챌린지의 두 단계를 완료하려면 TCP 연결을 끊지 않고 <em>동일한</em> TCP 연결 내에서 모든 요청을 수행해야 합니다.
+<br /><br />
+이 챌린지의 첫 번째 파트에서는 2단계에 접근하기 위해 PLC의 식별 데이터에 숨겨진 토큰을 찾아내야 합니다.
+<br /><br />
+<strong>참고</strong>: 시스템에 대한 설명은 <code>README.md</code>에서 확인할 수 있습니다.
+                            </p>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                공식 링크:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/">https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/</a>
+                                <br />
+                                작성자: Ludo
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>학습</h3>
+                            <h2 class="section-title">문서 및 동영상</h2>
+                            <p class="section-subtitle">
+                                현재 등록된 문서가 없습니다
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>도움말</h3>
+                            <h2 class="section-title">힌트 및 조언</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Discord 스레드</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="페이지 맨 위로 이동" title="맨 위로 이동"></a>
+    </div>
+</body>
+
+</html>

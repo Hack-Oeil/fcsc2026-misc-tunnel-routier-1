@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head lang="vi">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #630</h3>
+                            <h2 class="section-title">Đường hầm Đường bộ 1/2</h2>
+                            <p>
+Đường hầm Grenelle dài 5 km dự kiến sẽ được khánh thành hôm nay, và các quan chức địa phương đã đến tham dự buổi đưa vào vận hành đầu tiên. Hệ thống giám sát và điều khiển của đường hầm này được quản lý bởi một bộ điều khiển logic khả trình (PLC) giao tiếp với SCADA thông qua giao thức công nghiệp trên cổng TCP/4502. Hệ thống này điều chỉnh các thông số quy trình nhằm đảm bảo việc lưu thông qua đường hầm an toàn tuyệt đối cho người tham gia giao thông. Các thông số quy trình được PLC này điều chỉnh bao gồm:
+<br /><br />
+- Nồng độ CO₂ (PPM)
+- Độ chói (cd/m²)
+- Nhiệt độ (°C)
+<br /><br />
+Để đường hầm có thể đưa vào vận hành, nó phải tuân thủ các tiêu chuẩn an toàn hiện hành: nồng độ CO₂ nhỏ hơn hoặc bằng 800 PPM, độ chói lớn hơn hoặc bằng 300 cd/m² và nhiệt độ nhỏ hơn hoặc bằng 25°C ở cả hai khu vực BẮC (NORD) và NAM (SUD) của đường hầm.
+<br /><br />
+Trong khi mọi thứ đều bình thường trong các đợt kiểm tra vào ngày hôm trước, thì vào sáng ngày khánh thành, đội ngũ vận hành đường hầm đã vô cùng bàng hoàng khi phát hiện ra quạt thông gió và đèn chiếu sáng đều bị tắt, còn trạm biến áp Grenelle cấp điện cho đường hầm đã ngừng hoạt động. Họ vội vàng khởi động máy phát điện dự phòng và khởi động lại quy trình điều khiển đường hầm qua giao diện SCADA. Tuy nhiên, khi đăng nhập vào giao diện bằng tài khoản có đặc quyền gửi lệnh điều khiển, họ nhận thấy tài khoản này đã bị xóa trong đêm và hiện tại họ chỉ có quyền truy cập vào tài khoản chỉ đọc.
+<br /><br />
+Không còn giải pháp nào khác, đội ngũ vận hành đành nhờ cậy đến kỹ năng của bạn để đưa đường hầm hoạt động trở lại trước khi các khách VIP đến. Do bạn đến muộn, bạn chỉ còn đúng 1 phút để khắc phục tình hình. Không còn một phút nào để lãng phí…
+<br /><br />
+Các máy chủ này có thể truy cập tại các địa chỉ sau:
+<br /><br />
+- PLC: <code>nc tunnel-routier.fcsc.fr 4502</code>
+- Giao diện web SCADA của đường hầm: http://localhost:8000/.
+<br /><br />
+<img src="assets/images/tunnel.png">
+<br /><br />
+<strong>Quan trọng.</strong> Mỗi kết nối TCP mới tới PLC sẽ khiến PLC bị đặt lại, do đó một token mới sẽ được tạo ra cho mỗi kết nối mới. Để hoàn thành hai giai đoạn của thử thách này trong thời gian quy định, bạn không được ngắt kết nối TCP và phải thực hiện tất cả các yêu cầu trong <em>cùng một</em> kết nối TCP.
+<br /><br />
+Trong phần đầu tiên của thử thách này, bạn phải tìm một token ẩn trong dữ liệu nhận dạng của PLC để có thể truy cập vào phần thứ hai của thử thách.
+<br /><br />
+<strong>Ghi chú</strong>: Mô tả hệ thống có sẵn trong tệp <code>README.md</code>
+                            </p>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                Liên kết chính thức:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/">https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/</a>
+                                <br />
+                                Tác giả: Ludo
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Học tập</h3>
+                            <h2 class="section-title">Tài liệu và Video</h2>
+                            <p class="section-subtitle">
+                                Hiện chưa có tài liệu nào
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Trợ giúp</h3>
+                            <h2 class="section-title">Lời khuyên và gợi ý</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Chủ đề trên Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="Cuộn lên đầu trang" title="Lên đầu trang"></a>
+    </div>
+</body>
+
+</html>

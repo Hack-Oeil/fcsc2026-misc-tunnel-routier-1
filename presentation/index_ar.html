@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head lang="ar">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #630</h3>
+                            <h2 class="section-title">نفق الطريق 1/2</h2>
+                            <p>
+من المقرر افتتاح نفق غرينيل البالغ طوله 5 كم اليوم، ولهذا الغرض تنقل مسؤولون محليون لحضور بدء تشغيله الأول. يتولى نظام المراقبة والتحكم في هذا النفق جهاز تحكم منطقي قابل للبرمجة (PLC) يتصل مع نظام SCADA عبر بروتوكول صناعي على المنفذ TCP/4502. يتيح هذا النظام ضبط قيم العمليات لتوفير عبور آمن للنفق لجميع المستخدمين. قيم العمليات التي يتم تنظيمها بواسطة هذا الجهاز هي كالتالي:
+<br /><br />
+- نسبة ثاني أكسيد الكربون CO₂ (PPM)
+- شدة الإضاءة (cd/m²)
+- درجة الحرارة (°C)
+<br /><br />
+لكي يدخل النفق في الخدمة، يجب أن يستوفي معايير السلامة المعمول بها: نسبة CO₂ أقل من أو تساوي 800 PPM، شدة إضاءة أكبر من أو تساوي 300 cd/m²، ودرجة حرارة أقل من أو تساوي 25°C، وذلك في القسمين الشمالي (NORD) والجنوبي (SUD) للنفق.
+<br /><br />
+وبينما كان كل شيء يبدو طبيعياً أثناء الفحوصات في اليوم السابق، تفاجأ فريق تشغيل النفق في صباح يوم الافتتاح بأن مراوح التهوية والمصابيح مطفأة وأن محطة كهرباء غرينيل المغذية للنفق معطلة. فسارعوا بتشغيل المولد الاحتياطي وإعادة تشغيل عملية التحكم بالنفق عبر واجهة SCADA. ومع ذلك، عند محاولة تسجيل الدخول عبر الحساب ذي الصلاحيات لإرسال التعليمات، لاحظوا أن الحساب قد حُذف خلال الليل ولا يملكون حالياً سوى صلاحية حساب للقراءة فقط.
+<br /><br />
+دون أي حلول أخرى، يستعين فريق التشغيل بمهاراتك لإعادة تشغيل النفق قبل وصول كبار الشخصيات (VIP). عند وصولك المتأخر، لم يتبقَ أمامك سوى دقيقة واحدة لتدارك الموقف. لا يوجد وقت لتضييعه…
+<br /><br />
+يمكن الوصول إلى هذه الخوادم على العناوين التالية:
+<br /><br />
+- جهاز التحكم (PLC): <code>nc tunnel-routier.fcsc.fr 4502</code>
+- واجهة الويب SCADA للنفق: http://localhost:8000/.
+<br /><br />
+<img src="assets/images/tunnel.png">
+<br /><br />
+<strong>هام.</strong> كل اتصال TCP جديد بجهاز PLC يؤدي إلى إعادة تعيينه، وبالتالي يتم إنشاء رمز مميز (Token) جديد مع كل اتصال جديد. لإكمال مرحلتي هذا التحدي في الوقت المحدد، يجب ألا تقطع اتصال TCP وأن ترسل جميع طلباتك عبر <em>نفس</em> اتصال TCP.
+<br /><br />
+في هذا الجزء الأول من التحدي، يجب عليك العثور على رمز مميز مخفي في بيانات تعريف جهاز PLC للوصول إلى الجزء الثاني من التحدي.
+<br /><br />
+<strong>ملاحظة</strong>: وصف النظام متوفر في ملف <code>README.md</code>
+                            </p>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                الرابط الرسمي:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/">https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/</a>
+                                <br />
+                                المؤلف: Ludo
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>التعلم</h3>
+                            <h2 class="section-title">الوثائق ومقاطع الفيديو</h2>
+                            <p class="section-subtitle">
+                                لا توجد وثائق في الوقت الحالي
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>المساعدة</h3>
+                            <h2 class="section-title">نصائح وإرشادات</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">موضوع على ديسكورد</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="الرجوع إلى أعلى الصفحة" title="العودة إلى الأعلى"></a>
+    </div>
+</body>
+
+</html>

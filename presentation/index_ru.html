@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head lang="ru">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #630</h3>
+                            <h2 class="section-title">Автодорожный тоннель 1/2</h2>
+                            <p>
+Тоннель Гренель протяженностью 5 км должен быть торжественно открыт сегодня, и местные официальные лица прибыли на место, чтобы присутствовать при его первом вводе в эксплуатацию. Система управления и контроля этого тоннеля обеспечивается программируемым логическим контроллером (ПЛК / PLC), взаимодействующим со SCADA по промышленному протоколу через порт TCP/4502. Эта система регулирует технологические параметры, обеспечивая безопасный проезд пользователей через тоннель. Регулируемые параметры процесса следующие:
+<br /><br />
+- Уровень CO₂ (PPM)
+- Яркость освещения (кд/м²)
+- Температура (°C)
+<br /><br />
+Чтобы тоннель мог быть введен в эксплуатацию, он должен соответствовать действующим нормам безопасности: уровень CO₂ не более 800 PPM, яркость не менее 300 кд/м² и температура не выше 25°C как в СЕВЕРНОЙ, так и в ЮЖНОЙ секциях тоннеля.
+<br /><br />
+Хотя во время проверок накануне все казалось нормальным, утром в день открытия оперативная группа тоннеля с изумлением обнаружила, что вентиляторы и прожекторы выключены, а питающая тоннель подстанция Гренель вышла из строя. Они поспешили запустить резервный генератор и перезапустить процесс регулирования тоннеля через интерфейс SCADA. Однако при попытке войти в интерфейс под учетной записью с правами отправки управляющих команд они обнаружили, что учетная запись была удалена ночью, и теперь у них есть доступ только к учетной записи с правами только для чтения.
+<br /><br />
+Оставшись без выхода, операторы обращаются к вашим навыкам, чтобы вернуть тоннель в рабочее состояние до прибытия VIP-персон. Из-за позднего прибытия у вас осталась всего одна минута, чтобы исправить ситуацию. Нельзя терять ни минуты…
+<br /><br />
+Эти серверы доступны по следующим адресам:
+<br /><br />
+- ПЛК (PLC): <code>nc tunnel-routier.fcsc.fr 4502</code>
+- Веб-интерфейс SCADA тоннеля: http://localhost:8000/.
+<br /><br />
+<img src="assets/images/tunnel.png">
+<br /><br />
+<strong>Важно.</strong> Каждое новое TCP-соединение с ПЛК приводит к перезагрузке контроллера, поэтому при каждом новом подключении генерируется новый токен. Чтобы пройти оба этапа этого испытания за отведенное время, вы не должны разрывать TCP-соединение и должны выполнять все свои запросы в рамках <em>одного и того же</em> TCP-соединения.
+<br /><br />
+В этой первой части задания вам необходимо найти токен, скрытый в идентификационных данных ПЛК, чтобы получить доступ ко второй части испытания.
+<br /><br />
+<strong>Примечание</strong>: Описание системы доступно в файле <code>README.md</code>
+                            </p>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                Официальная ссылка:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/">https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/</a>
+                                <br />
+                                Автор: Ludo
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Обучение</h3>
+                            <h2 class="section-title">Документация и видео</h2>
+                            <p class="section-subtitle">
+                                На данный момент документация отсутствует
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Помощь</h3>
+                            <h2 class="section-title">Советы и подсказки</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Ветка в Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="Прокрутить в самый верх страницы" title="Наверх"></a>
+    </div>
+</body>
+
+</html>

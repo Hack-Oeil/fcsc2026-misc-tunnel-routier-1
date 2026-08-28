@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head lang="ja">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #630</h3>
+                            <h2 class="section-title">道路トンネル 1/2</h2>
+                            <p>
+全長5kmのグルネルトンネルが本日開通予定であり、その最初の供用開始に立ち会うため地元の関係者が現地を訪れました。このトンネルの監視制御システムは、TCP/4502ポート上の産業用プロトコルを介してSCADAと通信するプログラマブルロジックコントローラ（PLC）によって担われています。このシステムはプロセス値を制御し、利用者が安全にトンネルを通行できるようにします。このPLCによって制御されるプロセス値は以下の通りです：
+<br /><br />
+- CO₂濃度（PPM）
+- 輝度（cd/m²）
+- 温度（°C）
+<br /><br />
+トンネルを供用開始するには、現行の安全基準を満たす必要があります。すなわち、トンネルの北側（NORD）および南側（SUD）の両区間において、CO₂濃度が800 PPM以下、輝度が300 cd/m²以上、温度が25°C以下である必要があります。
+<br /><br />
+前日の点検ではすべて正常に見えましたが、開通式当日の朝、トンネルの運用チームは換気ファンと照明が停止し、トンネルに電力を供給するグルネルの変電所が停止していることを知って愕然としました。チームは急いで非常用発電機を起動し、SCADAインターフェースを介してトンネルの制御プロセスを再起動しました。しかし、設定値を送信する権限を持つアカウントでインターフェースにログインしようとしたところ、そのアカウントが一晩のうちに削除されており、現在は読み取り専用アカウントにしかアクセスできないことが判明しました。
+<br /><br />
+解決策が見つからない中、運用チームはVIPの到着前にトンネルを復旧させるため、あなたのスキルに助けを求めました。遅れて到着したあなたに残された時間はあと1分。一刻の猶予もありません…
+<br /><br />
+これらのサーバーには以下のアドレスからアクセス可能です：
+<br /><br />
+- PLC: <code>nc tunnel-routier.fcsc.fr 4502</code>
+- トンネルSCADAウェブインターフェース: http://localhost:8000/.
+<br /><br />
+<img src="assets/images/tunnel.png">
+<br /><br />
+<strong>重要：</strong> PLCへの新規TCP接続ごとにPLCがリセットされ、接続ごとに新しいトークンが生成されます。制限時間内にこのチャレンジの2つのステージを完了するには、TCP接続を切断せず、<em>同一の</em>TCP接続内ですべてのリクエストを実行する必要があります。
+<br /><br />
+このチャレンジの第1部では、第2部に進むためにPLCの識別データ内に隠されたトークンを見つけ出す必要があります。
+<br /><br />
+<strong>注記</strong>: システムの説明は <code>README.md</code> に記載されています。
+                            </p>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                公式リンク :
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/">https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/</a>
+                                <br />
+                                著者: Ludo
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>学習</h3>
+                            <h2 class="section-title">ドキュメントと動画</h2>
+                            <p class="section-subtitle">
+                                現在ドキュメントはありません
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>ヘルプ</h3>
+                            <h2 class="section-title">ヒントとアドバイス</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Discordスレッド</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="ページ上部へ戻る" title="トップへ戻る"></a>
+    </div>
+</body>
+
+</html>

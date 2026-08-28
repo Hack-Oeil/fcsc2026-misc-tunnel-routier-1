@@ -1,0 +1,42 @@
+services:
+  ssh-630.cyrhades.fr:
+    container_name: ssh-630
+    build:
+      context: ./.docker/ssh
+      args:
+        LANGUAGE: ${LANGUAGE:-fr}
+    labels:
+      ho.ctf.cyrhades: "challenge"
+      ho.ctf.cyrhades.webssh: "1"
+    environment:
+      SSH_HOSTNAME: "ssh-630.cyrhades.fr"
+      SSH_PORT: ${PORT_SSH}
+      SSH_USERNAME: "cyrhades"
+      SSH_PASSWORD: "secret"
+    restart: unless-stopped
+  tunnel-routier-modbus:
+    image: anssi/fcsc2026-misc-tunnel-routier-modbus:latest
+    labels:
+      ho.ctf.cyrhades: "challenge"
+    environment:
+      - POSTGRES_USER=fcsc2026
+      - POSTGRES_PASSWORD=xZqEYSnMgdze0RR1
+      - POSTGRES_DB=fcsc2026
+      - POSTGRES_HOST=tunnel-routier-db
+
+  tunnel-routier-db:
+    image: anssi/fcsc2026-misc-tunnel-routier-db:latest
+    environment:
+      - POSTGRES_USER=fcsc2026
+      - POSTGRES_PASSWORD=xZqEYSnMgdze0RR1
+      - POSTGRES_DB=fcsc2026
+
+  tunnel-routier-www:
+    image: anssi/fcsc2026-misc-tunnel-routier-www:latest
+    ports:
+      - ${PORT}:8000
+    environment:
+      - POSTGRES_USER=fcsc2026
+      - POSTGRES_PASSWORD=xZqEYSnMgdze0RR1
+      - POSTGRES_DB=fcsc2026
+      - POSTGRES_HOST=tunnel-routier-db

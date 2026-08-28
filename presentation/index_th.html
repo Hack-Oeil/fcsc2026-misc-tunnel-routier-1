@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head lang="th">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #630</h3>
+                            <h2 class="section-title">อุโมงค์ถนน 1/2</h2>
+                            <p>
+อุโมงค์ Grenelle ซึ่งมีความยาว 5 กม. มีกำหนดเปิดใช้งานในวันนี้ โดยเจ้าหน้าที่ท้องถิ่นได้เดินทางมาร่วมในพิธีเปิดใช้งานครั้งแรก ระบบควบคุมและสั่งการของอุโมงค์นี้ควบคุมโดย Programmable Logic Controller (PLC) ซึ่งสื่อสารกับ SCADA ผ่านโพรโทคอลอุตสาหกรรมบนพอร์ต TCP/4502 ระบบนี้ช่วยควบคุมค่ากระบวนการต่าง ๆ เพื่อให้ผู้ใช้บริการสามารถสัญจรผ่านอุโมงค์ได้อย่างปลอดภัย ค่ากระบวนการที่ PLC นี้ควบคุมมีดังนี้:
+<br /><br />
+- ระดับ CO₂ (PPM)
+- ความสว่าง (cd/m²)
+- อุณหภูมิ (°C)
+<br /><br />
+เพื่อให้สามารถเปิดใช้งานอุโมงค์ได้ จะต้องเป็นไปตามมาตรฐานความปลอดภัยที่บังคับใช้ ได้แก่ ระดับ CO₂ ต้องน้อยกว่าหรือเท่ากับ 800 PPM ความสว่างต้องมากกว่าหรือเท่ากับ 300 cd/m² และอุณหภูมิต้องน้อยกว่าหรือเท่ากับ 25°C ทั้งในส่วนทิศเหนือ (NORD) และทิศใต้ (SUD) ของอุโมงค์
+<br /><br />
+ในขณะที่ทุกอย่างดูปกติดีระหว่างการตรวจสอบเมื่อวานนี้ ในเช้าวันเปิดใช้งาน ทีมงานควบคุมอุโมงค์กลับต้องตกใจเมื่อพบว่าพัดลมระบายอากาศและไฟส่องสว่างดับอยู่ อีกทั้งสถานีไฟฟ้า Grenelle ที่จ่ายไฟให้อุโมงค์ก็ใช้งานไม่ได้ พวกเขาจึงรีบเปิดเครื่องกำเนิดไฟฟ้าสำรองและรีสตาร์ทกระบวนการควบคุมอุโมงค์ผ่านอินเทอร์เฟซ SCADA อย่างไรก็ตาม เมื่อพยายามเข้าสู่อินเทอร์เฟซด้วยบัญชีที่มีสิทธิ์ส่งคำสั่งควบคุม พวกเขาพบว่าบัญชีดังกล่าวถูกลบไปในระหว่างคืน และปัจจุบันสามารถเข้าถึงได้เฉพาะบัญชีแบบอ่านอย่างเดียวเท่านั้น
+<br /><br />
+เมื่อหมดหนทาง ทีมปฏิบัติการจึงขอความช่วยเหลือจากทักษะของคุณเพื่อทำให้อุโมงค์กลับมาใช้งานได้ก่อนที่แขก VIP จะมาถึง เนื่องจากการมาถึงล่าช้าของคุณ คุณจึงเหลือเวลาเพียง 1 นาทีในการแก้ไขสถานการณ์ ไม่มีเวลาให้เสียแม้แต่นาทีเดียว…
+<br /><br />
+เซิร์ฟเวอร์เหล่านี้สามารถเข้าถึงได้ตามที่อยู่ต่อไปนี้:
+<br /><br />
+- PLC: <code>nc tunnel-routier.fcsc.fr 4502</code>
+- เว็บอินเทอร์เฟซ SCADA ของอุโมงค์: http://localhost:8000/.
+<br /><br />
+<img src="assets/images/tunnel.png">
+<br /><br />
+<strong>สำคัญ:</strong> การเชื่อมต่อ TCP ใหม่แต่ละครั้งไปยัง PLC จะทำให้ PLC รีเซ็ตค่าใหม่ ดังนั้นโทเค็นใหม่จะถูกสร้างขึ้นในทุกการเชื่อมต่อใหม่ เพื่อให้ทำทั้งสองส่วนของโจทย์นี้สำเร็จภายในเวลาที่กำหนด คุณต้องไม่ตัดการเชื่อมต่อ TCP และต้องส่งคำขอทั้งหมดภายในเซสชัน TCP <em>เดียวกัน</em>
+<br /><br />
+ในส่วนแรกของโจทย์นี้ คุณต้องค้นหาโทเค็นที่ซ่อนอยู่ในข้อมูลระบุตัวตนของ PLC เพื่อเข้าสู่โจทย์ส่วนที่สอง
+<br /><br />
+<strong>หมายเหตุ</strong>: คำอธิบายของระบบสามารถดูได้ใน <code>README.md</code>
+                            </p>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                ลิงก์อย่างเป็นทางการ :
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/">https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/</a>
+                                <br />
+                                ผู้เขียน: Ludo
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>การเรียนรู้</h3>
+                            <h2 class="section-title">เอกสารประกอบและวิดีโอ</h2>
+                            <p class="section-subtitle">
+                                ยังไม่มีเอกสารในขณะนี้
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>ความช่วยเหลือ</h3>
+                            <h2 class="section-title">คำแนะนำและคำใบ้</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">กระทู้บน Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="เลื่อนขึ้นไปด้านบนสุดของหน้า" title="กลับขึ้นด้านบน"></a>
+    </div>
+</body>
+
+</html>

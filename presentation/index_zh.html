@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head lang="zh">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #630</h3>
+                            <h2 class="section-title">公路隧道 1/2</h2>
+                            <p>
+全长5公里的格勒内勒（Grenelle）隧道定于今日举行通车典礼，为此当地官员专程前来出席首次投入运营仪式。该隧道的监控与控制系统由一台可编程逻辑控制器（PLC）负责，通过TCP/4502端口上的工业协议与SCADA进行通信。该系统用于调节各项运行参数，确保过往车辆和行人的通行安全。由该PLC调节的工艺参数如下：
+<br /><br />
+- CO₂ 浓度（PPM）
+- 亮度（cd/m²）
+- 温度（°C）
+<br /><br />
+为了使隧道能够顺利投入使用，必须符合现行的安全标准，即在隧道的北段（NORD）和南段（SUD）中，CO₂ 浓度均需小于或等于 800 PPM，亮度大于或等于 300 cd/m²，且温度小于或等于 25°C。
+<br /><br />
+前一天检查时一切似乎还很正常，但就在通车典礼当天早晨，隧道运行团队震惊地发现通风风机和照明灯具全部关闭，且为隧道供电的格勒内勒变电站已发生故障。他们随即紧急启动备用发电机，并通过SCADA界面重新启动隧道的调节程序。然而，当尝试使用具有发送控制指令权限的账户登录界面时，他们发现该账户在夜间已被删除，目前他们只能访问只读账户。
+<br /><br />
+在束手无策的情况下，运行团队向您求助，希望借助您的专业技能在VIP贵宾抵达前恢复隧道的正常运行。由于您到达较晚，您只剩下1分钟时间来力挽狂澜。分秒必争，刻不容缓……
+<br /><br />
+这些服务器可通过以下地址访问：
+<br /><br />
+- PLC: <code>nc tunnel-routier.fcsc.fr 4502</code>
+- 隧道 SCADA Web 界面: http://localhost:8000/.
+<br /><br />
+<img src="assets/images/tunnel.png">
+<br /><br />
+<strong>重要提示：</strong> 每次与PLC建立新的TCP连接都会导致PLC重置，因此每次新连接都会生成一个新的令牌（Token）。为了在规定时间内完成本挑战的两个阶段，您切勿断开TCP连接，并且必须在<em>同一个</em>TCP连接中完成所有请求。
+<br /><br />
+在本挑战的第一部分中，您必须从PLC的识别数据中找出一个隐藏的令牌，以便获准进入挑战的第二部分。
+<br /><br />
+<strong>说明</strong>: 系统说明详见 <code>README.md</code>
+                            </p>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                官方链接 :
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/">https://hackropole.fr/fr/challenges/misc/fcsc2026-misc-tunnel-routier-1/</a>
+                                <br />
+                                作者: Ludo
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>学习</h3>
+                            <h2 class="section-title">文档与视频</h2>
+                            <p class="section-subtitle">
+                                暂无文档
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>帮助</h3>
+                            <h2 class="section-title">提示与建议</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Discord 讨论帖</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="返回页面顶部" title="回到顶部"></a>
+    </div>
+</body>
+
+</html>
